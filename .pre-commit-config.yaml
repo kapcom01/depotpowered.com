@@ -1,0 +1,13 @@
+# pre-commit hooks for Depotpowered. Setup: see "Development setup" in README.md.
+repos:
+  - repo: local
+    hooks:
+      - id: stamp-versions
+        name: Stamp asset versions in HTML pages
+        description: >-
+          Adds a content hash (?v=...) to js/css/img links so browsers
+          never mix cached old files with new ones after a deploy.
+        entry: python scripts/stamp_versions.py
+        language: python
+        files: ^(js/|css/|img/|[^/]+\.html$)
+        pass_filenames: false

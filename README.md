@@ -38,12 +38,36 @@ Apps that steamcmd.net reports as empty (hidden/unlisted apps) are not listed.
 2. Optionally refresh the snapshot: `python3 scripts/fetch_metadata.py`
    (if you skip this, new games are fetched live by visitors' browsers).
 
-After editing anything in `js/`, `css/` or `img/`, the asset versions must be
-re-stamped with `python3 scripts/stamp_versions.py`. A pre-commit hook does this
-automatically; enable it once per clone with
-`git config core.hooksPath .githooks`. It adds a content hash
-to each asset link (`js/game.js?v=3fa9c1d2`), so visitors' browsers fetch the
-new files instead of mixing cached old ones with new ones.
+After editing anything in `js/`, `css/` or `img/`, the asset versions in the
+HTML pages must be re-stamped. The pre-commit hook does this for you (see
+[Development setup](#development-setup)); by hand it is
+`python3 scripts/stamp_versions.py`. It adds a content hash to each asset link
+(`js/game.js?v=3fa9c1d2`), so visitors' browsers fetch the new files instead of
+mixing cached old ones with new ones.
+
+## Development setup
+
+The repository uses [pre-commit](https://pre-commit.com/) to keep the asset
+versions up to date. Set it up once after cloning:
+
+1. Install pre-commit (any one of these):
+   ```sh
+   pipx install pre-commit      # recommended
+   pip install --user pre-commit
+   brew install pre-commit      # macOS
+   ```
+   Many Linux distributions also package it (e.g. `apt install pre-commit`).
+2. Enable the hook in your clone:
+   ```sh
+   pre-commit install
+   ```
+
+That's it. When a commit changes files in `js/`, `css/`, `img/` or the HTML
+pages, the hook re-stamps the versions. If it had to change anything, the
+commit stops with `files were modified by this hook`: review the change, then
+`git add` the HTML pages and commit again.
+
+To run the hook by hand on the whole project: `pre-commit run --all-files`.
 
 ## Run locally
 
