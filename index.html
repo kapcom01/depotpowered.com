@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Depotpowered — games that run without the client</title>
+  <meta name="description" content="A catalog of Steam games manually tested to launch without the Steam client running.">
+  <link rel="icon" href="img/favicon.svg?v=dee7f5a1" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=bf18d728">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Depotpowered home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="img/icons.svg?v=551dd674#crate"/></svg>
+        <span>DEPOT<b>POWERED</b></span>
+      </a>
+      <nav class="site-nav">
+        <a href="./" class="active">Store</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="subbar">
+      <div class="tagline" id="tagline">Games tested to launch without the Steam client</div>
+      <label class="search">
+        <span class="sr-only">Search games</span>
+        <input type="search" id="q" placeholder="search the depot" autocomplete="off">
+      </label>
+    </div>
+
+    <section id="featured-section" hidden>
+      <h2 class="section-title">Featured &amp; tested</h2>
+      <div class="carousel" id="carousel">
+        <div id="slides"></div>
+        <button class="car-btn car-prev" id="prev" aria-label="Previous">&#8249;</button>
+        <button class="car-btn car-next" id="next" aria-label="Next">&#8250;</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <h2 class="section-title">Browse the depot <small id="status">Loading…</small></h2>
+    <div class="browse">
+      <div>
+        <div class="toolbar">
+          <span id="count"></span>
+          <label>Sort by
+            <select id="sort">
+              <option value="name">Name</option>
+              <option value="released">Release date</option>
+              <option value="review">User reviews</option>
+            </select>
+          </label>
+        </div>
+        <div class="game-list" id="list"></div>
+      </div>
+      <details class="filters" id="filters" open>
+        <summary>Filters</summary>
+        <div id="filter-groups"></div>
+        <button class="reset" id="reset" type="button">Reset filters</button>
+      </details>
+    </div>
+
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <div class="notice">
+        <p>Every game listed here was <strong>manually tested</strong> to start and run
+        <strong>without the Steam client running</strong> — in practice, it is DRM-free once
+        installed.</p>
+        <p>Names, tags and artwork are loaded in your browser from public sources:
+        <a href="https://www.steamcmd.net/" rel="noopener">steamcmd.net</a> for metadata and
+        Steam's public CDN for images. Results can change with game updates.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Depotpowered is an independent fan project. It is not affiliated with, endorsed or sponsored by Valve Corporation.</p>
+      <p>Steam and the Steam logo are trademarks of Valve Corporation. Game names and artwork belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=e1bb8a15"></script>
+  <script src="js/home.js?v=d6756ad7"></script>
+</body>
+</html>

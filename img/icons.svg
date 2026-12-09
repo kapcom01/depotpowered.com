@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Depotpowered mark: a stacked crate with a power bolt -->
+  <symbol id="crate" viewBox="0 0 32 32">
+    <path d="M16 2 29 8.5v15L16 30 3 23.5v-15z" fill="#2a3a4b" stroke="#e2a33b" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M3 8.5 16 15l13-6.5M16 15v15" fill="none" stroke="#e2a33b" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="m18.5 8-5 7h3.3l-1.8 5.5 5.2-7.2h-3.4z" fill="#f4c46a"/>
+  </symbol>
+</svg>
