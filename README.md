@@ -38,8 +38,10 @@ Apps that steamcmd.net reports as empty (hidden/unlisted apps) are not listed.
 2. Optionally refresh the snapshot: `python3 scripts/fetch_metadata.py`
    (if you skip this, new games are fetched live by visitors' browsers).
 
-After editing anything in `js/`, `css/` or `img/`, run
-`python3 scripts/stamp_versions.py` before committing. It adds a content hash
+After editing anything in `js/`, `css/` or `img/`, the asset versions must be
+re-stamped with `python3 scripts/stamp_versions.py`. A pre-commit hook does this
+automatically; enable it once per clone with
+`git config core.hooksPath .githooks`. It adds a content hash
 to each asset link (`js/game.js?v=3fa9c1d2`), so visitors' browsers fetch the
 new files instead of mixing cached old ones with new ones.
 
